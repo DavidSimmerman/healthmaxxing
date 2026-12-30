@@ -174,6 +174,10 @@ export const settings = pgTable('settings', {
 	challengeLink: text('challenge_link'),
 	challengeSince: text('challenge_since'),
 
+	// 2027 resolutions: the half marathon is excused when blood sugar won't cooperate. The
+	// local date the exception was turned on; null = still counting.
+	halfExcusedSince: text('half_excused_since'),
+
 	// Live-target activity override for a single day: 0–4 (Rest…Very active). Applies
 	// only when activityLevelDate === today; null / stale date = auto (your average).
 	activityLevel: integer('activity_level'),
@@ -579,4 +583,19 @@ export const vacations = pgTable('vacations', {
 	from: text('from').notNull(), // inclusive start, 'YYYY-MM-DD'
 	to: text('to').notNull(), // inclusive end, 'YYYY-MM-DD'
 	createdAt: timestamp('created_at').notNull().defaultNow()
+});
+
+// ── 2027 resolutions ($lib/resolutions) ─────────────────────────────────────
+// Miles, workouts, glucose and body fat already sync; these two have no other source.
+
+// One row per local (APP_TZ) day David read the Bible.
+export const bibleDays = pgTable('bible_days', {
+	date: text('date').primaryKey() // 'YYYY-MM-DD'
+});
+
+// Lab A1C results, entered by hand. Only a lab result can complete the A1C resolution;
+// the Dexcom estimate is just the pace signal between blood draws.
+export const a1cLabs = pgTable('a1c_labs', {
+	date: text('date').primaryKey(), // draw date, 'YYYY-MM-DD'
+	pct: real('pct').notNull()
 });

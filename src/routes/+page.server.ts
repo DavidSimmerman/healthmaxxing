@@ -8,6 +8,7 @@ import { deficitDays } from '$lib/server/deficit';
 import { resolveCorrection } from '$lib/server/energyBreakdown';
 import { dayMetricsForRange, loadScoringSpecs } from '$lib/server/goals';
 import { scoreDay, weekBalances } from '$lib/score';
+import { loadResolutions } from '$lib/server/resolutions';
 import { weekToDate } from '$lib/period';
 import { addDays } from '$lib/energy';
 
@@ -41,7 +42,8 @@ export async function load() {
 		[todayEnergy],
 		dayMetrics,
 		priorDays,
-		specsFor
+		specsFor,
+		resolutions
 	] = await Promise.all([
 		settingsP,
 		ctxP,
@@ -95,7 +97,8 @@ export async function load() {
 			: Promise.resolve([]),
 		// Same resolver /goals scores with (dynamic deficit target, vacation relaxation)
 		// — the home ring used to score against the old static 750 and trail the goals page.
-		ctxP.then((c) => loadScoringSpecs(c.modeDeltaKcal).then((r) => r.specsFor))
+		ctxP.then((c) => loadScoringSpecs(c.modeDeltaKcal).then((r) => r.specsFor)),
+		loadResolutions(today)
 	]);
 
 	const fiberMode = fiberModeFrom(settingsRow);
@@ -188,6 +191,7 @@ export async function load() {
 		activeToGo,
 		deficitTarget: settingsRow?.deficitTargetKcal ?? 500,
 		goalScore,
+		resolutions,
 		// Today is off: the svelte drops the deficit/active ring entirely rather than draw a
 		// goal against an intake we invented. goalScore is already null (the day is out of
 		// scoring), so the score ring blanks itself.

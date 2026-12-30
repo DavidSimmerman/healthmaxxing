@@ -16,6 +16,7 @@
 	import { entryDisplay } from '$lib/units';
 	import StatRing from '$lib/components/StatRing.svelte';
 	import { isCutMode } from '$lib/energy';
+	import ResolutionsCard from '$lib/components/ResolutionsCard.svelte';
 	import EditEntrySheet from '$lib/components/EditEntrySheet.svelte';
 	import { pullToRefresh } from '$lib/actions/pullToRefresh';
 
@@ -280,6 +281,8 @@
 			<MacroBar label="Fat" value={totals.fatG} color="var(--color-fat)" />
 		</div>
 	</section>
+
+	<ResolutionsCard view={data.resolutions} />
 
 	{#if data.quickAddItems.length > 0}
 		<h3
