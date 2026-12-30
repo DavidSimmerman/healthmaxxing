@@ -55,15 +55,12 @@ describe.skipIf(!url)('fresh start', () => {
 	const setStart = (date: string | null) =>
 		sql`UPDATE settings SET tracking_start_date = ${date} WHERE id = 1`;
 
-	it('the migration sets the start on the existing settings row', async () => {
+	it('the latest migration sets the start on the existing settings row', async () => {
 		if (!empty) return;
 		const { readFileSync } = await import('node:fs');
-		const update = readFileSync('drizzle/0031_fresh_start.sql', 'utf8')
-			.split('--> statement-breakpoint')[1]
-			.trim();
-		await sql.unsafe(update);
+		await sql.unsafe(readFileSync('drizzle/0034_new_year_start.sql', 'utf8'));
 		expect((await sql`SELECT tracking_start_date FROM settings`)[0].tracking_start_date).toBe(
-			'2026-10-21'
+			'2027-01-01'
 		);
 	});
 

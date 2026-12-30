@@ -239,6 +239,13 @@
       "when": 1792517507217,
       "tag": "0033_challenge_link",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1798665173876,
+      "tag": "0034_new_year_start",
+      "breakpoints": true
     }
   ]
 }
