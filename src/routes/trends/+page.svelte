@@ -305,8 +305,9 @@
 					Fresh start: trends use weigh-ins from {new Date(
 						`${data.trackingStart}T12:00:00Z`
 					).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}
-					on and appear after your second one.{#if insights.latest}
-						{' '}Latest: {fmtLb(insights.latest.weightKg)} lb{#if insights.latest.bodyFatPct != null},
+					on and appear after your second one.{#if insights.latest}&nbsp;Latest: {fmtLb(
+							insights.latest.weightKg
+						)} lb{#if insights.latest.bodyFatPct != null},
 							{fmt(insights.latest.bodyFatPct)}% body fat{/if}.{/if}
 				</p>
 			{/if}

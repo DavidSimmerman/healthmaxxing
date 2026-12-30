@@ -40,14 +40,23 @@ export async function GET({ request, url }) {
 			.where(and(gte(workouts.startedAt, since), not(ilike(workouts.name, '%strength%'))))
 			.orderBy(workouts.startedAt),
 		db
-			.select({ loggedAt: dailyLog.loggedAt, calories: dailyLog.calories, proteinG: dailyLog.proteinG })
+			.select({
+				loggedAt: dailyLog.loggedAt,
+				calories: dailyLog.calories,
+				proteinG: dailyLog.proteinG
+			})
 			.from(dailyLog)
 			.where(and(gte(dailyLog.loggedAt, since), eq(dailyLog.pending, false)))
 			.orderBy(dailyLog.loggedAt),
 		db
 			.select({ date: dailyMetrics.date, metric: dailyMetrics.metric, value: dailyMetrics.value })
 			.from(dailyMetrics)
-			.where(and(gte(dailyMetrics.date, sinceDay), inArray(dailyMetrics.metric, ['sleep_min', 'hrv_ms', 'resting_hr'])))
+			.where(
+				and(
+					gte(dailyMetrics.date, sinceDay),
+					inArray(dailyMetrics.metric, ['sleep_min', 'hrv_ms', 'resting_hr'])
+				)
+			)
 			.orderBy(dailyMetrics.date),
 		db
 			.select({

@@ -12,3 +12,6 @@ bun.lockb
 # generated/exported files (Xcode + Keycloak rewrite these their own way)
 ios/
 keycloak/
+
+# Local pipeline output
+.pipeline/
